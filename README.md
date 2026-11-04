@@ -54,7 +54,7 @@ fer2013-ml-classification/
 Cloner le dépôt :
 
 ```bash
-git clone <URL_DU_DEPOT>
+git clone https://github.com/Tresor-Bilal/fer2013-ml-classification.git
 cd fer2013-ml-classification
 ```
 
