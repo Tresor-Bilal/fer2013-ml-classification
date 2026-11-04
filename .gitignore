@@ -1,0 +1,28 @@
+# Dataset
+data/*
+!data/.gitkeep
+
+# Résultats générés
+outputs/*
+!outputs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environnements et secrets
+.env
+.env.*
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
