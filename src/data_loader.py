@@ -1,6 +1,7 @@
 from pathlib import Path
 from PIL import Image
 import matplotlib.pyplot as plt
+import numpy as np
 
 def count_images(dataset_path):
     dataset_path = Path(dataset_path)
@@ -63,3 +64,22 @@ def plot_emotion_distribution(dataset_path):
 
     plt.tight_layout()
     plt.show()
+
+# Charger les images et leurs étiquettes
+def load_dataset(dataset_path):
+    dataset_path = Path(dataset_path)
+
+    X = []
+    y = []
+
+    for emotion_folder in sorted(dataset_path.iterdir()):
+        if emotion_folder.is_dir():
+            for image_path in sorted(emotion_folder.iterdir()):
+                if image_path.suffix.lower() in (".jpg", ".jpeg", ".png"):
+                    with Image.open(image_path) as image:
+                        image = image.convert("L")
+                        X.append(np.array(image))
+
+                    y.append(emotion_folder.name)
+
+    return np.array(X), np.array(y)
