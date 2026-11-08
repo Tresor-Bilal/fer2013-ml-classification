@@ -32,15 +32,18 @@ L'approche repose sur des méthodes classiques de Machine Learning, principaleme
 
 ```text
 fer2013-ml-classification/
-├── data/                  # Dataset FER2013
+├── data/                  # Dataset FER2013 (non versionné)
+├── docs/
+│   ├── exploration.md     # Exploration du dataset
+│   └── preprocessing.md   # Prétraitement et PCA
 ├── src/
 │   ├── __init__.py
-│   ├── data_loader.py     # Chargement des données
-│   ├── preprocessing.py   # Prétraitement
+│   ├── data_loader.py     # Chargement et exploration
+│   ├── preprocessing.py   # Prétraitement et séparation
 │   ├── dimensionality.py  # Réduction de dimension (PCA)
-│   ├── training.py        # Entraînement et optimisation
-│   ├── evaluation.py      # Évaluation des performances
-│   └── pipeline.py        # Orchestration du pipeline
+│   ├── training.py        # Entraînement et optimisation (à venir)
+│   ├── evaluation.py      # Évaluation (à venir)
+│   └── pipeline.py        # Orchestration (à venir)
 ├── tests/                 # Tests
 ├── outputs/               # Résultats et graphiques
 ├── main.py                # Point d'entrée
@@ -71,37 +74,99 @@ Vérifier l'environnement :
 python --version
 ```
 
-## Méthodologie prévue
+## Méthodologie
 
 1. Chargement et exploration du dataset FER2013.
 2. Prétraitement et normalisation des images.
-3. Réduction de dimension avec PCA.
-4. Entraînement d'une régression logistique multinomiale.
-5. Optimisation des hyperparamètres avec GridSearchCV.
-6. Évaluation : accuracy, classification report et matrice de confusion.
-7. Analyse et interprétation des résultats.
+3. Séparation des données d'entraînement et de validation.
+4. Réduction de dimension avec PCA.
+5. Entraînement d'une régression logistique multinomiale.
+6. Optimisation des hyperparamètres avec GridSearchCV.
+7. Évaluation : accuracy, classification report et matrice de confusion.
+8. Analyse et interprétation des résultats.
 
 ## État du projet
 
-**Phase actuelle : préparation de l'environnement.**
+**Phase actuelle : prétraitement et PCA terminés.**
 
 - [x] Création de l'arborescence
 - [x] Configuration de l'environnement Conda
 - [x] Vérification des bibliothèques
 - [x] Configuration de Git
-- [ ] Intégration du dataset FER2013
-- [ ] Implémentation du pipeline ML
-- [ ] Entraînement et optimisation
-- [ ] Évaluation et analyse
+- [x] Intégration locale du dataset FER2013
+- [x] Exploration et visualisation des données
+- [x] Chargement des images et des étiquettes
+- [x] Aplatissement des images (48 × 48 → 2 304 caractéristiques)
+- [x] Normalisation des pixels entre 0 et 1
+- [x] Séparation entraînement/validation avec stratification
+- [x] Préparation du jeu de test
+- [x] Réduction de dimension avec PCA (100 composantes)
+- [ ] Entraînement de la régression logistique multinomiale
+- [ ] Optimisation avec GridSearchCV
+- [ ] Évaluation et analyse des performances
 - [ ] Tests et finalisation
 
-Les modules Python sont actuellement des fichiers préparatoires. Les fonctionnalités de Machine Learning ne sont pas encore implémentées.
+### Premiers résultats
+
+Le dataset FER2013 contient **35 887 images**, réparties entre 28 709 images d'entraînement et 7 178 images de test.
+
+Après séparation du jeu d'entraînement :
+
+| Ensemble | Nombre d'images |
+|---|---:|
+| Entraînement | 22 967 |
+| Validation | 5 742 |
+| Test | 7 178 |
+
+Chaque image est transformée en un vecteur de 2 304 pixels, puis normalisée entre 0 et 1.
+
+La PCA réduit ensuite les 2 304 caractéristiques à **100 composantes principales**, en conservant environ **89,75 % de la variance** des données d'entraînement.
+
+Ces résultats concernent la préparation des données et ne constituent pas encore des performances de classification.
 
 ## Données
 
 Le dataset FER2013 n'est pas inclus dans le dépôt Git.
 
-Les données doivent être obtenues séparément depuis Kaggle et placées dans le répertoire `data/`, conformément aux conditions d'utilisation du dataset.
+Les données doivent être obtenues séparément depuis Kaggle et placées dans l'arborescence suivante :
+
+```text
+data/
+└── fer2013/
+    ├── train/
+    │   ├── angry/
+    │   ├── disgust/
+    │   ├── fear/
+    │   ├── happy/
+    │   ├── neutral/
+    │   ├── sad/
+    │   └── surprise/
+    └── test/
+        ├── angry/
+        ├── disgust/
+        ├── fear/
+        ├── happy/
+        ├── neutral/
+        ├── sad/
+        └── surprise/
+```
+
+## Exécution
+
+Depuis la racine du projet :
+
+```bash
+python main.py
+```
+
+Le programme permet actuellement d'explorer le dataset, de préparer les données et d'appliquer la PCA.
+
+L'entraînement et l'évaluation du modèle seront ajoutés progressivement.
+
+## Documentation
+
+- `docs/exploration.md` : exploration du dataset, répartition des émotions et caractéristiques des images.
+- `docs/preprocessing.md` : aplatissement, normalisation, séparation des données et réduction de dimension avec PCA.
 
 ## Contexte
 
