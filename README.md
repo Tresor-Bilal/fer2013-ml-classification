@@ -35,14 +35,15 @@ fer2013-ml-classification/
 ├── data/                  # Dataset FER2013 (non versionné)
 ├── docs/
 │   ├── exploration.md     # Exploration du dataset
-│   └── preprocessing.md   # Prétraitement et PCA
+│   ├── preprocessing.md   # Prétraitement et PCA
+│   └── training.md        # Entraînement et optimisation
 ├── src/
 │   ├── __init__.py
 │   ├── data_loader.py     # Chargement et exploration
 │   ├── preprocessing.py   # Prétraitement et séparation
 │   ├── dimensionality.py  # Réduction de dimension (PCA)
-│   ├── training.py        # Entraînement et optimisation (à venir)
-│   ├── evaluation.py      # Évaluation (à venir)
+│   ├── training.py        # Entraînement et GridSearchCV
+│   ├── evaluation.py      # Accuracy et rapport de classification
 │   └── pipeline.py        # Orchestration (à venir)
 ├── tests/                 # Tests
 ├── outputs/               # Résultats et graphiques
@@ -76,23 +77,19 @@ python --version
 
 ## Méthodologie
 
-1. Chargement et exploration du dataset FER2013.
-2. Prétraitement et normalisation des images.
-3. Séparation des données d'entraînement et de validation.
-4. Réduction de dimension avec PCA.
-5. Entraînement d'une régression logistique multinomiale.
-6. Optimisation des hyperparamètres avec GridSearchCV.
-7. Évaluation : accuracy, classification report et matrice de confusion.
-8. Analyse et interprétation des résultats.
+1. Exploration et chargement du dataset FER2013.
+2. Prétraitement, normalisation et séparation des données.
+3. Réduction de dimension avec PCA.
+4. Entraînement d'une régression logistique multinomiale.
+5. Validation croisée et optimisation avec GridSearchCV.
+6. Évaluation complète et matrice de confusion (à venir).
+7. Analyse et interprétation des résultats (à venir).
 
 ## État du projet
 
-**Phase actuelle : prétraitement et PCA terminés.**
+**Phase actuelle : phases 1 à 5 terminées.**
 
-- [x] Création de l'arborescence
-- [x] Configuration de l'environnement Conda
-- [x] Vérification des bibliothèques
-- [x] Configuration de Git
+- [x] Création de l'arborescence et configuration de l'environnement
 - [x] Intégration locale du dataset FER2013
 - [x] Exploration et visualisation des données
 - [x] Chargement des images et des étiquettes
@@ -101,12 +98,16 @@ python --version
 - [x] Séparation entraînement/validation avec stratification
 - [x] Préparation du jeu de test
 - [x] Réduction de dimension avec PCA (100 composantes)
-- [ ] Entraînement de la régression logistique multinomiale
-- [ ] Optimisation avec GridSearchCV
-- [ ] Évaluation et analyse des performances
+- [x] Entraînement de la régression logistique multinomiale
+- [x] Première évaluation : accuracy et classification report
+- [x] Validation croisée à cinq folds
+- [x] Optimisation du paramètre C avec GridSearchCV
+- [x] Comparaison du modèle initial et du modèle optimisé
+- [ ] Matrice de confusion et analyse détaillée des erreurs
+- [ ] Évaluation finale sur le jeu de test
 - [ ] Tests et finalisation
 
-### Premiers résultats
+### Résultats
 
 Le dataset FER2013 contient **35 887 images**, réparties entre 28 709 images d'entraînement et 7 178 images de test.
 
@@ -120,9 +121,19 @@ Après séparation du jeu d'entraînement :
 
 Chaque image est transformée en un vecteur de 2 304 pixels, puis normalisée entre 0 et 1.
 
-La PCA réduit ensuite les 2 304 caractéristiques à **100 composantes principales**, en conservant environ **89,75 % de la variance** des données d'entraînement.
+La PCA réduit ensuite les caractéristiques à **100 composantes principales**, en conservant environ **89,75 % de la variance** des données d'entraînement.
 
-Ces résultats concernent la préparation des données et ne constituent pas encore des performances de classification.
+Les premiers résultats de classification sont :
+
+| Indicateur | Modèle initial | Modèle optimisé |
+|---|---:|---:|
+| Valeur de C | 1 | 10 |
+| Accuracy validation | 37,03 % | 36,99 % |
+| Macro F1-score validation | ≈ 0,28 | ≈ 0,28 |
+
+La validation croisée avec GridSearchCV a sélectionné **C=10**, avec un macro F1 moyen de **0,2868** sur cinq folds.
+
+L'optimisation n'a pas apporté d'amélioration notable. Les performances restent limitées, notamment pour les émotions *disgust*, *fear* et *angry*.
 
 ## Données
 
@@ -159,14 +170,15 @@ Depuis la racine du projet :
 python main.py
 ```
 
-Le programme permet actuellement d'explorer le dataset, de préparer les données et d'appliquer la PCA.
+Le programme permet actuellement d'explorer le dataset, de préparer les données, d'appliquer la PCA, d'entraîner une régression logistique et d'optimiser le paramètre `C` avec GridSearchCV.
 
-L'entraînement et l'évaluation du modèle seront ajoutés progressivement.
+Il affiche également l'accuracy, le rapport de classification et les résultats de la validation croisée.
 
 ## Documentation
 
-- `docs/exploration.md` : exploration du dataset, répartition des émotions et caractéristiques des images.
-- `docs/preprocessing.md` : aplatissement, normalisation, séparation des données et réduction de dimension avec PCA.
+- `docs/exploration.md` : exploration du dataset et répartition des émotions.
+- `docs/preprocessing.md` : aplatissement, normalisation, séparation des données et PCA.
+- `docs/training.md` : entraînement de la régression logistique, validation croisée et optimisation avec GridSearchCV.
 
 ## Contexte
 
