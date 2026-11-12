@@ -42,8 +42,19 @@ L'émotion `happy` est la plus représentée avec **7 215 images**, tandis que `
 
 Ce déséquilibre pourrait influencer l'apprentissage du modèle, notamment pour les émotions disposant de moins d'exemples.
 
-## 5. Conclusion
+## 5. Sauvegarde des visualisations
+
+Les deux figures générées pendant l'exploration sont enregistrées automatiquement dans le dossier `outputs/figures/` :
+
+- `sample_images.png` : exemples d'images représentant les sept émotions.
+- `emotion_distribution.png` : diagramme en barres présentant la répartition des émotions dans l'ensemble d'entraînement.
+
+Les figures sont sauvegardées au format PNG avec une résolution de 300 DPI. Elles restent également affichées lors de l'exécution du programme.
+
+## 6. Conclusion
 
 Cette première étape a permis d'explorer l'organisation du dataset FER2013, de compter les images, de visualiser des exemples et d'identifier un déséquilibre entre les classes.
 
-Ces observations serviront de base aux prochaines étapes du projet, notamment le prétraitement des images, la réduction de dimension par PCA et la classification par régression logistique multinomiale.
+Les graphiques obtenus sont conservés dans `outputs/figures/` afin de pouvoir être réutilisés dans le rapport du projet.
+
+Ces observations serviront de base aux étapes suivantes, notamment le prétraitement des images, la réduction de dimension par PCA et la classification par régression logistique multinomiale.

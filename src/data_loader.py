@@ -3,6 +3,7 @@ from PIL import Image
 import matplotlib.pyplot as plt
 import numpy as np
 
+
 def count_images(dataset_path):
     dataset_path = Path(dataset_path)
 
@@ -14,6 +15,7 @@ def count_images(dataset_path):
             ]
 
             print(f"{emotion_folder.name}: {len(images)} images")
+
 
 def show_sample_images(dataset_path):
     dataset_path = Path(dataset_path)
@@ -37,7 +39,14 @@ def show_sample_images(dataset_path):
                 print(f"{emotion_folder.name}: {image.size}, {image.mode}")
 
     plt.tight_layout()
-    plt.show()
+
+    # Enregistrer les exemples d'images
+    output_path = Path("outputs/figures")
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    plt.savefig(output_path / "sample_images.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
 
 def plot_emotion_distribution(dataset_path):
     dataset_path = Path(dataset_path)
@@ -63,7 +72,14 @@ def plot_emotion_distribution(dataset_path):
     plt.ylabel("Nombre d'images")
 
     plt.tight_layout()
-    plt.show()
+
+    # Enregistrer la distribution des émotions
+    output_path = Path("outputs/figures")
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    plt.savefig(output_path / "emotion_distribution.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
 
 # Charger les images et leurs étiquettes
 def load_dataset(dataset_path):
