@@ -36,17 +36,21 @@ fer2013-ml-classification/
 ├── docs/
 │   ├── exploration.md     # Exploration du dataset
 │   ├── preprocessing.md   # Prétraitement et PCA
-│   └── training.md        # Entraînement et optimisation
+│   ├── training.md        # Entraînement et optimisation
+│   └── evaluation.md      # Évaluation et analyse des erreurs
 ├── src/
 │   ├── __init__.py
 │   ├── data_loader.py     # Chargement et exploration
 │   ├── preprocessing.py   # Prétraitement et séparation
 │   ├── dimensionality.py  # Réduction de dimension (PCA)
 │   ├── training.py        # Entraînement et GridSearchCV
-│   ├── evaluation.py      # Accuracy et rapport de classification
+│   ├── evaluation.py      # Métriques et matrice de confusion
 │   └── pipeline.py        # Orchestration (à venir)
 ├── tests/                 # Tests
-├── outputs/               # Résultats et graphiques
+├── outputs/
+│   ├── figures/           # Graphiques et matrice de confusion
+│   ├── models/            # Modèles sauvegardés (à venir)
+│   └── results/           # Résultats exportés (à venir)
 ├── main.py                # Point d'entrée
 ├── environment.yml        # Dépendances Conda
 ├── .gitignore
@@ -82,12 +86,13 @@ python --version
 3. Réduction de dimension avec PCA.
 4. Entraînement d'une régression logistique multinomiale.
 5. Validation croisée et optimisation avec GridSearchCV.
-6. Évaluation complète et matrice de confusion (à venir).
-7. Analyse et interprétation des résultats (à venir).
+6. Évaluation sur les données de validation et génération de la matrice de confusion.
+7. Analyse et interprétation des erreurs de classification.
+8. Évaluation finale sur le jeu de test (à venir).
 
 ## État du projet
 
-**Phase actuelle : phases 1 à 5 terminées.**
+**Phase actuelle : phases 1 à 6 terminées.**
 
 - [x] Création de l'arborescence et configuration de l'environnement
 - [x] Intégration locale du dataset FER2013
@@ -103,7 +108,7 @@ python --version
 - [x] Validation croisée à cinq folds
 - [x] Optimisation du paramètre C avec GridSearchCV
 - [x] Comparaison du modèle initial et du modèle optimisé
-- [ ] Matrice de confusion et analyse détaillée des erreurs
+- [x] Matrice de confusion et analyse des erreurs
 - [ ] Évaluation finale sur le jeu de test
 - [ ] Tests et finalisation
 
@@ -134,6 +139,25 @@ Les premiers résultats de classification sont :
 La validation croisée avec GridSearchCV a sélectionné **C=10**, avec un macro F1 moyen de **0,2868** sur cinq folds.
 
 L'optimisation n'a pas apporté d'amélioration notable. Les performances restent limitées, notamment pour les émotions *disgust*, *fear* et *angry*.
+
+### Analyse des erreurs
+
+La matrice de confusion du modèle optimisé permet de comparer les émotions réelles aux émotions prédites.
+
+Sur les données de validation :
+
+- **Happy** : 1 017 images correctement classées sur 1 443.
+- **Disgust** : 1 image correctement classée sur 87.
+- **Fear** : 91 images correctement classées sur 820.
+- **Sad** : 249 images correctement classées sur 966.
+
+Le modèle confond fréquemment plusieurs émotions avec `happy`, notamment `fear`, `sad` et `neutral`.
+
+Ces résultats montrent que les performances varient fortement selon les émotions. Le déséquilibre entre les classes, la faible résolution des images et les limites du modèle peuvent contribuer à ces difficultés.
+
+La matrice de confusion est enregistrée dans `outputs/figures/confusion_matrix.png`.
+
+L'analyse détaillée est disponible dans `docs/evaluation.md`.
 
 ## Données
 
@@ -172,13 +196,22 @@ python main.py
 
 Le programme permet actuellement d'explorer le dataset, de préparer les données, d'appliquer la PCA, d'entraîner une régression logistique et d'optimiser le paramètre `C` avec GridSearchCV.
 
-Il affiche également l'accuracy, le rapport de classification et les résultats de la validation croisée.
+Il affiche les métriques de classification et les résultats de la validation croisée.
+
+Il génère également automatiquement les graphiques suivants :
+
+- `outputs/figures/sample_images.png` : exemples d'images du dataset.
+- `outputs/figures/emotion_distribution.png` : répartition des émotions.
+- `outputs/figures/confusion_matrix.png` : matrice de confusion du modèle optimisé.
+
+L'évaluation finale sur le jeu de test reste à réaliser.
 
 ## Documentation
 
 - `docs/exploration.md` : exploration du dataset et répartition des émotions.
 - `docs/preprocessing.md` : aplatissement, normalisation, séparation des données et PCA.
 - `docs/training.md` : entraînement de la régression logistique, validation croisée et optimisation avec GridSearchCV.
+- `docs/evaluation.md` : évaluation du modèle optimisé, matrice de confusion et analyse des erreurs.
 
 ## Contexte
 

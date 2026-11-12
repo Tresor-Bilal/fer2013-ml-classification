@@ -7,7 +7,7 @@ from src.data_loader import (
 from src.preprocessing import flatten_images, normalize_images, split_dataset
 from src.dimensionality import apply_pca
 from src.training import train_model, optimize_model
-from src.evaluation import evaluate_model, show_classification_report
+from src.evaluation import evaluate_model, show_classification_report, show_confusion_matrix
 
 
 def main():
@@ -125,6 +125,11 @@ def main():
     print(f"Accuracy validation : {accuracy_optimized * 100:.2f} %")
     show_classification_report(best_model, X_val, y_val)
 
+    # Enregistrer la matrice de confusion du modèle optimisé
+    print("\n--- Matrice de confusion ---")
+    show_confusion_matrix(best_model, X_val, y_val)
+
+    print("Matrice enregistrée dans outputs/figures/confusion_matrix.png")
 
 if __name__ == "__main__":
     main()

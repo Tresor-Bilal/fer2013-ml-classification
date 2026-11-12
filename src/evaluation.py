@@ -1,4 +1,12 @@
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import (
+    accuracy_score,
+    classification_report,
+    confusion_matrix,
+    ConfusionMatrixDisplay
+)
+from pathlib import Path
+import matplotlib.pyplot as plt
+
 
 # Calculer l'accuracy du modèle
 def evaluate_model(model, X_val, y_val):
@@ -13,3 +21,27 @@ def show_classification_report(model, X_val, y_val):
     y_pred = model.predict(X_val)
 
     print(classification_report(y_val, y_pred, zero_division=0))
+
+def show_confusion_matrix(model, X_val, y_val):
+    # Calculer et enregistrer la matrice de confusion
+    y_pred = model.predict(X_val)
+
+    labels = model.classes_
+    matrix = confusion_matrix(y_val, y_pred, labels=labels)
+
+    display = ConfusionMatrixDisplay(
+        confusion_matrix=matrix,
+        display_labels=labels
+    )
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+    display.plot(ax=ax, cmap="Blues", values_format="d")
+
+    plt.title("Matrice de confusion - Modèle optimisé")
+    plt.tight_layout()
+
+    output_path = Path("outputs/figures")
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    plt.savefig(output_path / "confusion_matrix.png", dpi=300, bbox_inches="tight")
+    plt.close(fig)
