@@ -21,7 +21,7 @@ Les résultats obtenus sont les suivants :
 | Indicateur | Résultat |
 |---|---|
 | Accuracy entraînement | 38,00 % |
-| Accuracy validation | 37,03 % |
+| Accuracy validation | 36,97 % |
 | Macro F1-score validation | Environ 0,28 |
 
 Les performances sont proches entre l'entraînement et la validation, ce qui ne montre pas de surapprentissage important. Cependant, les résultats restent limités, notamment pour certaines émotions comme *disgust*, *fear* et *angry*.
@@ -39,14 +39,14 @@ La recherche teste cinq valeurs de `C` avec une validation croisée à cinq fold
 | Valeur de C | Macro F1 moyen |
 |---|---|
 | 0.01 | 0.2770 |
-| 0.1 | 0.2866 |
-| 1 | 0.2868 |
-| 10 | 0.2868 |
-| 100 | 0.2865 |
+| 0.1 | 0.2867 |
+| 1 | 0.2867 |
+| 10 | 0.2867 |
+| 100 | 0.2870 |
 
-GridSearchCV a sélectionné `C=10`, avec un macro F1 moyen d'environ **0,2868**.
+GridSearchCV a sélectionné **`C=100`**, avec un macro F1 moyen de **0,2870**.
 
-Le modèle optimisé obtient une accuracy de **36,99 %** sur les données de validation.
+Le modèle optimisé obtient une accuracy de **37,01 %** sur les données de validation.
 
 ## 3. Conclusion
 
@@ -54,4 +54,4 @@ L'optimisation du paramètre `C` n'a pas apporté d'amélioration notable par ra
 
 Le modèle reconnaît certaines émotions plus facilement que d'autres, notamment *happy* et *surprise*. Les émotions *disgust*, *fear* et *angry* restent difficiles à classifier.
 
-Ces résultats constituent notre référence pour poursuivre l'évaluation du modèle.
+Ces résultats correspondent à la dernière exécution locale du pipeline et constituent notre référence actuelle pour poursuivre l'évaluation du modèle.

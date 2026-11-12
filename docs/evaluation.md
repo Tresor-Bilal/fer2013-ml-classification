@@ -8,11 +8,11 @@ L'évaluation repose sur l'accuracy, la précision, le rappel, le F1-score et la
 
 ## 2. Performances du modèle
 
-Le modèle de base obtient une accuracy d'environ 37 % sur les données de validation.
+Le modèle initial obtient une accuracy de **36,97 %** sur les données de validation, contre **37,01 %** pour le modèle optimisé avec GridSearchCV.
 
-Après optimisation des hyperparamètres avec GridSearchCV, les performances restent proches de celles du modèle initial.
+Le macro F1-score reste proche de **0,28** pour les deux modèles.
 
-Le modèle reconnaît donc correctement un peu plus d'un tiers des images de validation.
+L'optimisation n'apporte donc pas d'amélioration notable. Le modèle reconnaît correctement un peu plus d'un tiers des images de validation.
 
 ## 3. Matrice de confusion
 
@@ -52,3 +52,5 @@ L'évaluation montre que la régression logistique permet de reconnaître certai
 L'optimisation des hyperparamètres n'a pas apporté d'amélioration significative.
 
 La matrice de confusion permet de mieux comprendre les erreurs du modèle et met en évidence les difficultés rencontrées pour plusieurs émotions, notamment `disgust`, `fear` et `sad`.
+
+Ces résultats correspondent à l'évaluation sur les données de validation. Le jeu de test indépendant sera utilisé lors de l'évaluation finale.

@@ -45,7 +45,7 @@ fer2013-ml-classification/
 │   ├── dimensionality.py  # Réduction de dimension (PCA)
 │   ├── training.py        # Entraînement et GridSearchCV
 │   ├── evaluation.py      # Métriques et matrice de confusion
-│   └── pipeline.py        # Orchestration (à venir)
+│   └── pipeline.py        # Orchestration du pipeline ML
 ├── tests/                 # Tests
 ├── outputs/
 │   ├── figures/           # Graphiques et matrice de confusion
@@ -86,9 +86,8 @@ python --version
 3. Réduction de dimension avec PCA.
 4. Entraînement d'une régression logistique multinomiale.
 5. Validation croisée et optimisation avec GridSearchCV.
-6. Évaluation sur les données de validation et génération de la matrice de confusion.
-7. Analyse et interprétation des erreurs de classification.
-8. Évaluation finale sur le jeu de test (à venir).
+6. Évaluation sur les données de validation, matrice de confusion et analyse des erreurs.
+7. Évaluation finale sur le jeu de test (à venir).
 
 ## État du projet
 
@@ -109,6 +108,7 @@ python --version
 - [x] Optimisation du paramètre C avec GridSearchCV
 - [x] Comparaison du modèle initial et du modèle optimisé
 - [x] Matrice de confusion et analyse des erreurs
+- [x] Réorganisation du code avec `src/pipeline.py`
 - [ ] Évaluation finale sur le jeu de test
 - [ ] Tests et finalisation
 
@@ -128,17 +128,19 @@ Chaque image est transformée en un vecteur de 2 304 pixels, puis normalisée en
 
 La PCA réduit ensuite les caractéristiques à **100 composantes principales**, en conservant environ **89,75 % de la variance** des données d'entraînement.
 
-Les premiers résultats de classification sont :
+Les résultats de la dernière exécution locale sont :
 
 | Indicateur | Modèle initial | Modèle optimisé |
 |---|---:|---:|
-| Valeur de C | 1 | 10 |
-| Accuracy validation | 37,03 % | 36,99 % |
+| Valeur de C | 1 | 100 |
+| Accuracy validation | 36,97 % | 37,01 % |
 | Macro F1-score validation | ≈ 0,28 | ≈ 0,28 |
 
-La validation croisée avec GridSearchCV a sélectionné **C=10**, avec un macro F1 moyen de **0,2868** sur cinq folds.
+La validation croisée avec GridSearchCV a sélectionné **C=100**, avec un macro F1 moyen de **0,2870** sur cinq folds.
 
 L'optimisation n'a pas apporté d'amélioration notable. Les performances restent limitées, notamment pour les émotions *disgust*, *fear* et *angry*.
+
+Les scores de validation croisée ont légèrement varié entre certaines exécutions. Les valeurs présentées correspondent à la dernière exécution locale et leur reproductibilité reste à vérifier.
 
 ### Analyse des erreurs
 
@@ -194,7 +196,9 @@ Depuis la racine du projet :
 python main.py
 ```
 
-Le programme permet actuellement d'explorer le dataset, de préparer les données, d'appliquer la PCA, d'entraîner une régression logistique et d'optimiser le paramètre `C` avec GridSearchCV.
+Le fichier `main.py` constitue le point d'entrée du programme et lance le pipeline défini dans `src/pipeline.py`.
+
+Ce pipeline organise les différentes étapes : exploration du dataset, prétraitement, réduction de dimension avec PCA, entraînement de la régression logistique, optimisation avec GridSearchCV et évaluation des modèles.
 
 Il affiche les métriques de classification et les résultats de la validation croisée.
 
