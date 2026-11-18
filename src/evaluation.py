@@ -22,12 +22,13 @@ def show_classification_report(model, X_val, y_val):
 
     print(classification_report(y_val, y_pred, zero_division=0))
 
-def show_confusion_matrix(model, X_val, y_val):
+
+def show_confusion_matrix(model, X, y, filename="confusion_matrix.png", title="Matrice de confusion - Modèle optimisé"):
     # Calculer et enregistrer la matrice de confusion
-    y_pred = model.predict(X_val)
+    y_pred = model.predict(X)
 
     labels = model.classes_
-    matrix = confusion_matrix(y_val, y_pred, labels=labels)
+    matrix = confusion_matrix(y, y_pred, labels=labels)
 
     display = ConfusionMatrixDisplay(
         confusion_matrix=matrix,
@@ -37,11 +38,11 @@ def show_confusion_matrix(model, X_val, y_val):
     fig, ax = plt.subplots(figsize=(10, 8))
     display.plot(ax=ax, cmap="Blues", values_format="d")
 
-    plt.title("Matrice de confusion - Modèle optimisé")
+    plt.title(title)
     plt.tight_layout()
 
     output_path = Path("outputs/figures")
     output_path.mkdir(parents=True, exist_ok=True)
 
-    plt.savefig(output_path / "confusion_matrix.png", dpi=300, bbox_inches="tight")
+    plt.savefig(output_path / filename, dpi=300, bbox_inches="tight")
     plt.close(fig)

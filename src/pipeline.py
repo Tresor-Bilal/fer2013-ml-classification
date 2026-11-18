@@ -131,3 +131,30 @@ def run_pipeline():
 
     print("Matrice enregistrée dans outputs/figures/confusion_matrix.png")
 
+
+    # Évaluer le modèle final sur les données de test
+    print("\n--- Évaluation finale sur les données de test ---")
+
+    accuracy_test = evaluate_model(best_model, X_test_normalized, y_test)
+
+    print(f"Accuracy test : {accuracy_test * 100:.2f} %")
+
+    print("\n--- Rapport de classification sur le test ---")
+    show_classification_report(best_model, X_test_normalized, y_test)
+
+
+    # Enregistrer la matrice de confusion du test
+    print("\n--- Matrice de confusion sur le test ---")
+
+    show_confusion_matrix(
+        best_model,
+        X_test_normalized,
+        y_test,
+        filename="confusion_matrix_test.png",
+        title="Matrice de confusion - Test"
+    )
+
+    print("Matrice enregistrée dans outputs/figures/confusion_matrix_test.png")
+
+
+
