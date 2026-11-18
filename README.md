@@ -44,11 +44,11 @@ fer2013-ml-classification/
 │   ├── preprocessing.py   # Prétraitement et séparation
 │   ├── dimensionality.py  # Réduction de dimension (PCA)
 │   ├── training.py        # Entraînement et GridSearchCV
-│   ├── evaluation.py      # Métriques et matrice de confusion
+│   ├── evaluation.py      # Métriques et matrices de confusion
 │   └── pipeline.py        # Orchestration du pipeline ML
 ├── tests/                 # Tests
 ├── outputs/
-│   ├── figures/           # Graphiques et matrice de confusion
+│   ├── figures/           # Graphiques et matrices de confusion
 │   ├── models/            # Modèles sauvegardés (à venir)
 │   └── results/           # Résultats exportés (à venir)
 ├── main.py                # Point d'entrée
@@ -87,11 +87,11 @@ python --version
 4. Entraînement d'une régression logistique multinomiale.
 5. Validation croisée et optimisation avec GridSearchCV.
 6. Évaluation sur les données de validation, matrice de confusion et analyse des erreurs.
-7. Évaluation finale sur le jeu de test (à venir).
+7. Évaluation finale sur le jeu de test.
 
 ## État du projet
 
-**Phase actuelle : phases 1 à 6 terminées.**
+**Phase actuelle : phases 1 à 7 terminées.**
 
 - [x] Création de l'arborescence et configuration de l'environnement
 - [x] Intégration locale du dataset FER2013
@@ -107,9 +107,10 @@ python --version
 - [x] Validation croisée à cinq folds
 - [x] Optimisation du paramètre C avec GridSearchCV
 - [x] Comparaison du modèle initial et du modèle optimisé
-- [x] Matrice de confusion et analyse des erreurs
+- [x] Matrice de confusion et analyse des erreurs sur la validation
 - [x] Réorganisation du code avec `src/pipeline.py`
-- [ ] Évaluation finale sur le jeu de test
+- [x] Évaluation finale sur le jeu de test
+- [x] Rapport de classification et matrice de confusion du test
 - [ ] Tests et finalisation
 
 ### Résultats
@@ -132,32 +133,42 @@ Les résultats de la dernière exécution locale sont :
 
 | Indicateur | Modèle initial | Modèle optimisé |
 |---|---:|---:|
-| Valeur de C | 1 | 100 |
-| Accuracy validation | 36,97 % | 37,01 % |
-| Macro F1-score validation | ≈ 0,28 | ≈ 0,28 |
+| Valeur de C | 1 | 10 |
+| Accuracy entraînement | 38,00 % | — |
+| Accuracy validation | 37,03 % | 36,99 % |
+| Accuracy test | — | 37,95 % |
+| Macro F1-score test | — | ≈ 0,29 |
 
-La validation croisée avec GridSearchCV a sélectionné **C=100**, avec un macro F1 moyen de **0,2870** sur cinq folds.
+La validation croisée avec GridSearchCV a sélectionné **C=10**, avec un macro F1 moyen de **0,2868** sur cinq folds.
 
-L'optimisation n'a pas apporté d'amélioration notable. Les performances restent limitées, notamment pour les émotions *disgust*, *fear* et *angry*.
+L'optimisation n'a pas apporté d'amélioration notable sur les données de validation. Les performances restent limitées, notamment pour les émotions **disgust**, **fear** et **angry**.
 
-Les scores de validation croisée ont légèrement varié entre certaines exécutions. Les valeurs présentées correspondent à la dernière exécution locale et leur reproductibilité reste à vérifier.
+Les résultats ont été identiques à la précision affichée lors de deux exécutions locales consécutives. De légères variations avaient toutefois été observées lors d'exécutions précédentes.
 
 ### Analyse des erreurs
 
-La matrice de confusion du modèle optimisé permet de comparer les émotions réelles aux émotions prédites.
+Les matrices de confusion permettent de comparer les émotions réelles aux émotions prédites par le modèle optimisé.
 
-Sur les données de validation :
+Sur les données de test :
 
-- **Happy** : 1 017 images correctement classées sur 1 443.
-- **Disgust** : 1 image correctement classée sur 87.
-- **Fear** : 91 images correctement classées sur 820.
-- **Sad** : 249 images correctement classées sur 966.
+| Émotion | Images correctement classées | Total |
+|---|---:|---:|
+| Angry | 128 | 958 |
+| Disgust | 1 | 111 |
+| Fear | 133 | 1 024 |
+| Happy | 1 257 | 1 774 |
+| Neutral | 425 | 1 233 |
+| Sad | 391 | 1 247 |
+| Surprise | 389 | 831 |
 
-Le modèle confond fréquemment plusieurs émotions avec `happy`, notamment `fear`, `sad` et `neutral`.
+Le modèle confond fréquemment plusieurs émotions avec `happy`, notamment `fear`, `sad`, `angry` et `neutral`.
 
 Ces résultats montrent que les performances varient fortement selon les émotions. Le déséquilibre entre les classes, la faible résolution des images et les limites du modèle peuvent contribuer à ces difficultés.
 
-La matrice de confusion est enregistrée dans `outputs/figures/confusion_matrix.png`.
+Les matrices de confusion sont enregistrées dans :
+
+- `outputs/figures/confusion_matrix.png` : données de validation.
+- `outputs/figures/confusion_matrix_test.png` : données de test.
 
 L'analyse détaillée est disponible dans `docs/evaluation.md`.
 
@@ -200,22 +211,21 @@ Le fichier `main.py` constitue le point d'entrée du programme et lance le pipel
 
 Ce pipeline organise les différentes étapes : exploration du dataset, prétraitement, réduction de dimension avec PCA, entraînement de la régression logistique, optimisation avec GridSearchCV et évaluation des modèles.
 
-Il affiche les métriques de classification et les résultats de la validation croisée.
+Il affiche les métriques de classification, les résultats de la validation croisée et les performances finales sur les données de test.
 
 Il génère également automatiquement les graphiques suivants :
 
 - `outputs/figures/sample_images.png` : exemples d'images du dataset.
 - `outputs/figures/emotion_distribution.png` : répartition des émotions.
-- `outputs/figures/confusion_matrix.png` : matrice de confusion du modèle optimisé.
-
-L'évaluation finale sur le jeu de test reste à réaliser.
+- `outputs/figures/confusion_matrix.png` : matrice de confusion sur la validation.
+- `outputs/figures/confusion_matrix_test.png` : matrice de confusion sur le test.
 
 ## Documentation
 
 - `docs/exploration.md` : exploration du dataset et répartition des émotions.
 - `docs/preprocessing.md` : aplatissement, normalisation, séparation des données et PCA.
 - `docs/training.md` : entraînement de la régression logistique, validation croisée et optimisation avec GridSearchCV.
-- `docs/evaluation.md` : évaluation du modèle optimisé, matrice de confusion et analyse des erreurs.
+- `docs/evaluation.md` : évaluation sur la validation et le test, matrices de confusion et analyse des erreurs.
 
 ## Contexte
 
